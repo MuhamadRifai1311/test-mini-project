@@ -15,8 +15,6 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        // $user = User::where('email', 'admin@gmail.com')->first();
-        // $user->assignRole('admin');
 
         User::insert([
             [
@@ -30,5 +28,9 @@ class UserSeeder extends Seeder
                 'password' => Hash::make('admin123')
             ]
         ]);
+
+
+        $user = User::where('email', 'admin@gmail.com')->first();
+        $user->assignRole('admin');
     }
 }
